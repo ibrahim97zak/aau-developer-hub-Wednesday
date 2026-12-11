@@ -17,8 +17,8 @@ During Session 01, the site and all lesson pages use HTML and CSS. The seven les
 2. Open a terminal and run:
 
    ```sh
-   git clone https://github.com/ibrahim97zak/aau-developer-hub.git
-   cd aau-developer-hub
+   git clone https://github.com/ibrahim97zak/aau-developer-hub-Wednesday.git
+   cd aau-developer-hub-Wednesday
    ```
 
 3. In your file explorer, open `index.html` in a browser. For a lesson, open the `index.html` in its assigned folder. Save a lesson change and refresh the browser to see it.
@@ -48,7 +48,7 @@ The script updates `index.html`. Commit the updated page along with the source c
 
 ## Assignments and contributions
 
-After every session, the instructor assigns one GitHub issue to each student. Find your issue in the repository's [Issues tab](https://github.com/ibrahim97zak/aau-developer-hub/issues). It explains the task, which files you may change, what your work should include, and how to submit it.
+After every session, the instructor assigns one GitHub issue to each student. Find your issue in the repository's [Issues tab](https://github.com/ibrahim97zak/aau-developer-hub-Wednesday/issues). It explains the task, which files you may change, what your work should include, and how to submit it.
 
 For Session 01, read and apply the frontend practice in your issue. In your pull request, describe what you used, where you applied it, why it helped, and how you checked it.
 

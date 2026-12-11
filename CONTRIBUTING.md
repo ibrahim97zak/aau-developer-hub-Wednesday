@@ -7,8 +7,8 @@ Use the GitHub issue the instructor assigned you as your checklist. Work only in
 Accept the instructor's GitHub invitation so you can push your feature branch to the repository. Install Git if needed, then open a terminal and run:
 
 ```sh
-git clone https://github.com/ibrahim97zak/aau-developer-hub.git
-cd aau-developer-hub
+git clone https://github.com/ibrahim97zak/aau-developer-hub-Wednesday.git
+cd aau-developer-hub-Wednesday
 ```
 
 Cloning downloads a local copy you can edit. If you already cloned the repository, open its folder and continue to the next step.
