@@ -1,0 +1,19 @@
+:root {
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --textGrayed: #475569;
+  --link: #3440e2;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+}
+.link  
+{
+    display: inline-block;
+    color: var(--link);
+
+}
