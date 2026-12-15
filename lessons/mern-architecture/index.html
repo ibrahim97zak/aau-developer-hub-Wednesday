@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERN Stack Architecture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="../index.html" style="background: #e2e8f0; padding: 5px 12px; border-radius: 4px; text-decoration: none; color: #333; font-size: 0.9rem;">Back to Main Page</a>
+        </nav>
+        <h1>Mern Stack Architecture</h1>
+        <p>A simple and practical explanation of how modern web components work</p>
+    </header>
+    <main>
+        <section id="react">
+            <h2>1. React (Frontend)</h2>
+            <p>React is the user interface layer. It allows us to build interactive views that respond to user actions in real time.</p>
+            <form id="data-form">
+                <h3>Try Data Input:</h3>
+                <input type="text" id="user-input" placeholder="Enter some data..." required>
+                <button type="submit">Send to backend</button>
+            </form>
+        </section>
+        <section id="nodejs">
+            <h2>2. Node.js & Express (Backend)</h2>
+            <p>Node.js runs the server logic, handling requests from the frontend, processing data, and communicating with the database.</p>
+        </section>
+        <section id="mongodb">
+            <h2>3. MongoDB (Database)</h2>
+            <p>MongoDB stores the application's data in flexible, document-based formats.</p>
+        </section>
+    </main>
+
+
+    <script>
+        document.getElementById('data-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const inputData = document.getElementById('user-input').value;
+            alert('Data sent from react frontend:' + inputData + '\nNow processing in Node.js & storing n Mongodb...');
+        });
+    </script>
+</body>
+</html >
