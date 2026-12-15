@@ -1,19 +1,96 @@
 :root {
-  --bg: #f8fafc;
-  --text: #0f172a;
-  --textGrayed: #475569;
-  --link: #3440e2;
+  --Gbordar: #185846;
+  --whait: #faf9f4;
+  --LGborder: #d4ded4;
+  --box: #cbe2b4;
+ }
+ * {
+  box-sizing: border-box;
+font-family:'Times New Roman', Times, serif;
+font-size: 100%;
+}
+.header,
+.expline,
+.diagram,
+.methods,
+.differences,
+.box {
+  max-width: 90%;
+  margin: 11px;
+  padding: 11px;
+  background-color: var(--whait);
+  border: 1px solid var(--LGborder);
+  border-radius: 8px;
 }
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
-  color: var(--text);
-  background-color: var(--bg);
+  padding: 16px;
+  background-color: var(--whait);
+  color: #172d28;
 }
-.link  
-{
-    display: inline-block;
-    color: var(--link);
 
+
+h1, h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
 }
+
+
+p {
+  margin:10px;
+  padding: 5px;
+}
+
+ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+li {
+  margin:6px;
+  padding: 5px;
+}
+
+ a{
+  display: inline-block;
+  padding: 6px 12px;
+  color: black;
+  border: 1px solid var(--Gbordar);
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.diagram{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.box {
+  flex: 1;
+  padding: 12px;
+  background-color: var(--box);
+  border: 1px solid var(--Gbordar);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.arrow {
+  color: var(--LGbordar);
+}
+.foter  
+{ 
+text-align: center;
+font-size: large;
+}
+
+@media (max-width: 700px) {
+  .diagram {
+    flex-direction: column;
+  }
+  .arrow {
+    transform: rotate(90deg);
+  }
+}
+

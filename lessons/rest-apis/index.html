@@ -3,17 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn full-stack web development one lesson and one pull request at a time.">
-  <title>AAU Developer Hub</title>
+  <title>REST APIs and HTTP Methods</title>
   <link rel="stylesheet" href="../rest-apis/style.css">
 </head>
 <body>
-    <header class="header">
-        <nav>
-            <a class="link" href="../rest-apis/index.html">home</a>
-        </nav>
-        <h1>REST APIs and HTTP Methods</h1>
-    </header>
+  <header class="header">
+    <h1>What is REST APIs and HTTP Methods</h1>
+    <a href="index.html">home</a>
+  </header>
 
+    <section class="expline">
+      <h2>What is an API?</h2>
+      <p>
+        <strong>You (the client):</strong> Like a person sitting at a table in a restaurant, the
+        person is the web application making a request.
+      </p>
+      <p>
+        <strong>The Kitchen (the server):</strong> This is the service or database that processes
+        your request and prepares the data.
+      </p>
+      <p>
+        <strong>The Waiter (the API):</strong> The waiter acts as the messenger. They are
+        formatted to take your order in a specific way and bring back exactly what you requested
+        (the meal, which represents the data or response).
+      </p>
+      <p>
+        In this example, a<strong>resource</strong>is the meal and the
+        <strong>endpoint</strong>is the address path for that resource (like <code>/meals</code> or
+        <code>/meals/1</code>), and<strong>REST</strong>is the style and rules that shape how the
+        order is structured and carried.
+      </p>
+ <section class="diagram">
+        
+        <div class="box">
+          <strong>You (Client)</strong>
+          <p>Makes a request</p>
+        </div>
+        <span class="arrow">→</span>
+        <div class="box">
+          <strong>Waiter (API)</strong>
+          <p>Takes order for a meals</p>
+        </div>
+        <span class="arrow">→</span>
+        <div class="box">
+          <strong>Kitchen (Server)</strong>
+          <p>Prepares meal & response</p>
+        </div>
+      
+    </section>
+    <section class="methods">
+      <h2>HTTP Methods (Meal Example)</h2>
+      <ul>
+        <li><strong>GET:</strong> search or looking up a meal with ID 1 without changing anything (<code>GET /meals/1</code>).</li>
+        <li><strong>POST:</strong> Place an order for a new meal (<code>POST /meals</code>).</li>
+        <li><strong>PUT:</strong> Replace the whole meal number 4 with a full new meal (<code>PUT /meals/4</code>).</li>
+        <li><strong>PATCH:</strong> Update only part of meal 1 like changing an ingredient (<code>PATCH /meals/1</code>).</li>
+        <li><strong>DELETE:</strong> Remove meal 2 (<code>DELETE /meals/2</code>).</li>
+      </ul>
+    </section>
+    
+    <section class="differences betw">
+      <h2>PUT vs. PATCH, and REST API vs. HTTP Method</h2>
+      <ul>
+        <li><strong>PUT VS PATCH:</strong> <code>PUT</code> replaces the meal with a new one, while <code>PATCH</code> changes only part of it .</li>
+        <li><strong>REST API VS HTTP Method:</strong> An HTTP method is one action (like <code>GET</code> or <code>PATCH</code>), while a REST API is set of  set of rules that treat server objects as resources that can be created, retrieved, updated, or deleted</li>
+      </ul>
+    </section>
+  <footer class="foter">
+    <p>Thans for listining</p>
+  </footer>
 </body>
 </html>
