@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domain Names, DNS, IP Addresses & URLs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top-banner">
+        <h1>Domain Names, DNS, IP Addresses & URLs</h1>
+        <div class="header-inner">
+            <nav>
+                <a class="back-btn" href="../../index.html">← Homepage</a>
+            </nav>
+        </div><div class="hero-text">
+            <span class="badge">Web Fundamentals</span>
+            <h1>How Browsers Locate Websites</h1>
+            <p>
+                Learn how domain names, DNS, IP addresses, and URLs work together behind the scenes every time you open a link.
+            </p>
+        </div>
+    </header>
+    <main class="page-grid">
+        <section class="panel" id="dns-flow">
+            <h2>1. Domain Name, DNS & IP Address</h2>
+            <p>
+                Every server on the internet has a unique numerical label called an <strong>IP address</strong> (such as <code>198.51.100.42</code>). Since long strings of numbers are easy to forget, websites use a readable <strong>domain name</strong> like <code>example.net</code>.
+            </p>
+            <p>
+                The <strong>Domain Name System (DNS)</strong> acts like a global directory. It translates the domain name you type into the server's actual IP address so your browser can connect to the right place.
+            </p>
+
+            <div class="timeline-diagram" role="img" aria-label="Diagram showing steps from typing a domain name to receiving the web page via DNS and IP">
+                <div class="step">
+                    <span class="step-num">Step 1</span>
+                    <strong>Type Domain</strong>
+                    <small>You enter <code>example.net</code> in the browser.</small>
+                </div>
+                <div class="step">
+                    <span class="step-num">Step 2</span>
+                    <strong>Ask DNS</strong>
+                    <small>Browser requests the IP address from DNS.</small>
+                </div>
+                <div class="step">
+                    <span class="step-num">Step 3</span>
+                    <strong>Get IP</strong>
+                    <small>DNS replies with <code>198.51.100.42</code>.</small>
+                </div>
+                <div class="step">
+                    <span class="step-num">Step 4</span>
+                    <strong>Load Site</strong>
+                    <small>Browser contacts that IP and loads the page.</small>
+                </div>
+            </div>
+            <h3>Quick Summary</h3>
+            <ul class="clean-list">
+                <li><strong>Domain Name:</strong> Human-friendly name used to visit a site.</li>
+                <li><strong>DNS:</strong> Lookup service that maps domain names to IP addresses.</li>
+                <li><strong>IP Address:</strong> Numerical network address identifying a specific server.</li>
+            </ul>
+        </section>
+        <section class="panel" id="url-breakdown">
+            <h2>2. Parts of a URL</h2>
+            <p>
+                A <strong>URL (Uniform Resource Locator)</strong> is the complete address that tells your browser how to reach a specific resource on a website.
+            </p>
+
+            <div class="url-showcase">
+                <p class="showcase-title">Sample URL:</p>
+                <code class="full-url">https://media.example.net/articles/2026/web-basics?lang=en&theme=light</code>
+            </div>
+            <ul class="url-parts">
+                <li>
+                    <span class="part-tag tag-protocol">Protocol</span>
+                    <code>https://</code> — Defines the communication rules and encrypts the connection between browser and server.
+                </li>
+                <li>
+                    <span class="part-tag tag-domain">Domain Name</span>
+                    <code>media.example.net</code> — Identifies the host server where the website lives.
+                </li>
+                <li>
+                    <span class="part-tag tag-path">Path</span>
+                    <code>/articles/2026/web-basics</code> — Specifies the exact folder route or page inside the website.
+                </li>
+                <li>
+                    <span class="part-tag tag-query">Query Parameters</span>
+                    <code>?lang=en&theme=light</code> — Begins with <code>?</code> and sends extra key-value settings separated by <code>&</code> (such as language and display theme).
+                </li>
+            </ul>
+        </section>
+
+        <section class="panel full-span" id="self-check">
+            <h2>3. Knowledge Check</h2>
+            <ol class="questions-list">
+                <li>
+                    <strong>What problem does DNS solve for everyday internet users?</strong>
+                    <p>It lets people type memorable domain names instead of memorizing numerical IP addresses.</p>
+                </li>
+                <li>
+                    <strong>Which part of <code>https://media.example.net/articles/2026/web-basics?lang=en&theme=light</code> points to the specific page on the server?</strong>
+                    <p>The path: <code>/articles/2026/web-basics</code>.</p>
+                </li>
+                <li>
+                    <strong>How are multiple query parameters separated inside a URL?</strong>
+                    <p>They start after a question mark (<code>?</code>) and are separated from each other by an ampersand (<code>&</code>).</p>
+                </li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="bottom-bar">
+        <div class="footer-inner">
+            <p>Beginner Web Lesson • Domain, DNS, IP & URL</p>
+            <a class="back-btn" href="../../index.html">← Homepage</a>
+        </div>
+    </footer>
+</body>
+</html>
