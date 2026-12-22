@@ -1,0 +1,156 @@
+/* Count padding and borders inside an element's width */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: Verdana, sans-serif;
+  line-height: 1.7;
+  color: #1c2733;
+  background: #ffffff;
+}
+
+header {
+  padding-bottom: 1rem;
+  border-bottom: 4px solid #1c2733;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid #b8c2cc;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+a {
+  color: #0b57a4;
+}
+
+a:hover,
+a:focus-visible {
+  color: #ffffff;
+  background: #0b57a4;
+}
+
+/* Code */
+code {
+  font-family: Consolas, monospace;
+  background: #eef1f4;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  padding: 1rem;
+  overflow-x: auto; /* long lines scroll inside the box */
+  background: #eef1f4;
+  border-radius: 6px;
+}
+
+pre code {
+  overflow-wrap: normal;
+}
+
+/* Diagram */
+figure {
+  margin: 1.5rem 0;
+}
+
+.flow {
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  position: relative;
+  margin-bottom: 2rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid;
+  border-radius: 8px;
+}
+
+.flow li span {
+  display: block;
+}
+
+/* Down arrow under every box except the last */
+.flow li:not(:last-child)::after {
+  content: "↓";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  font-size: 1.4rem;
+  color: #1c2733;
+}
+
+/* One color and position for each layer */
+.flow .front {
+  margin-right: 30%;
+  border-color: #0b57a4;
+  background: #e8f2fc;
+}
+
+.flow .back {
+  margin-left: 15%;
+  margin-right: 15%;
+  border-color: #6b3fa0;
+  background: #f3edfa;
+}
+
+.flow .data {
+  margin-left: 30%;
+  border-color: #23703a;
+  background: #e9f6ec;
+}
+
+figcaption {
+  font-size: 0.9rem;
+}
+
+/* Knowledge check */
+details {
+  margin-bottom: 0.75rem;
+  border: 1px solid #b8c2cc;
+  border-radius: 6px;
+}
+
+summary {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+summary:hover {
+  background: #e8f2fc;
+}
+
+details p {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #b8c2cc;
+}
+
+footer {
+  margin-top: 3rem;
+  border-top: 4px solid #1c2733;
+}
+
+/* Phones: full-width diagram boxes */
+@media (max-width: 500px) {
+  .flow .front,
+  .flow .back,
+  .flow .data {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
