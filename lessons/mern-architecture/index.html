@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How a MERN app works</title>
+  <!-- Empty icon: stops the browser requesting a missing favicon.ico -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav><a href="../../index.html">Back to homepage</a></nav>
+    <h1>How a MERN app works</h1>
+    <p>Follow one new task from a button click to the database and back.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Three layers, four tools</h2>
+      <p>A web app can be split into three layers. Think of a restaurant: you order at the table, the kitchen prepares the order, and the pantry stores the ingredients.</p>
+      <ul>
+        <li><strong>Frontend (the table):</strong> what you see and click in the browser. It shows data and collects input.</li>
+        <li><strong>Backend (the kitchen):</strong> a program on a server. It receives requests, checks them, applies the app's rules, and replies.</li>
+        <li><strong>Database (the pantry):</strong> keeps information so it is still there after you close the page.</li>
+      </ul>
+      <p>MERN is named after the four tools that build these layers.</p>
+
+      <h3>MongoDB</h3>
+      <p>MongoDB is the database. It stores records called <em>documents</em>, which look like JavaScript objects, in groups called <em>collections</em>. Example: a <code>tasks</code> collection holds one document per task.</p>
+
+      <h3>Express.js</h3>
+      <p>Express is a framework that runs on Node.js and makes it easier to handle web requests. You define <em>routes</em>. Example: when a <code>POST</code> request arrives at <code>/api/tasks</code>, save a new task.</p>
+
+      <h3>React.js</h3>
+      <p>React is a library for building user interfaces from reusable pieces called <em>components</em>. Example: a <code>TaskList</code> component updates the screen when the list of tasks changes.</p>
+
+      <h3>Node.js</h3>
+      <p>Node.js runs JavaScript outside the browser. Example: it runs your Express server, so you can use JavaScript for both frontend and backend.</p>
+    </section>
+
+    <section>
+      <h2>How the layers communicate</h2>
+      <ul>
+        <li>The browser and server talk using <strong>HTTP</strong>. The browser sends a <em>request</em> and the server sends a <em>response</em>.</li>
+        <li>The data is usually written as <strong>JSON</strong>, a text format such as <code>{ "title": "Buy milk" }</code>.</li>
+        <li>The server talks to MongoDB using a <strong>driver</strong> (a code package) or a tool such as Mongoose.</li>
+        <li>React does not connect to the database directly. The server sits in between, so database passwords stay private and input can be checked.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Example: adding a task</h2>
+      <p>You type “Buy milk” into a to-do app and click <strong>Add</strong>.</p>
+
+      <figure>
+        <ol class="flow">
+          <li class="front">
+            <strong>Browser (React)</strong>
+            <span>Sends <code>POST /api/tasks</code> with the title.</span>
+          </li>
+          <li class="back">
+            <strong>Server (Node.js and Express)</strong>
+            <span>Checks that the title is not empty.</span>
+          </li>
+          <li class="data">
+            <strong>Database (MongoDB)</strong>
+            <span>Saves the document and gives it an ID.</span>
+          </li>
+          <li class="back">
+            <strong>Server (Node.js and Express)</strong>
+            <span>Responds with the saved task as JSON.</span>
+          </li>
+          <li class="front">
+            <strong>Browser (React)</strong>
+            <span>Adds “Buy milk” to the list on screen.</span>
+          </li>
+        </ol>
+        <figcaption>Diagram: the request travels to the database, then the answer travels back.</figcaption>
+      </figure>
+
+      <h3>The request in React</h3>
+      <p>This runs inside an <code>async</code> function when you click Add. <code>tasks</code> and <code>setTasks</code> come from React's <code>useState</code>.</p>
+      <pre><code>const response = await fetch("/api/tasks", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ title: "Buy milk" })
+});
+
+if (response.ok) {
+  const savedTask = await response.json();
+  setTasks([...tasks, savedTask]);
+}</code></pre>
+
+      <h3>The route in Express</h3>
+      <p>This assumes <code>app</code> is an Express app and <code>db</code> is an open MongoDB connection.</p>
+      <pre><code>app.use(express.json()); // reads JSON from requests
+
+app.post("/api/tasks", async (req, res) => {
+  const title = req.body.title;
+  if (!title) {
+    return res.status(400).json({ error: "Title is required" });
+  }
+  const task = { title: title };
+  await db.collection("tasks").insertOne(task); // adds task._id
+  res.status(201).json(task);
+});</code></pre>
+    </section>
+
+    <section>
+      <h2>Check your knowledge</h2>
+      <p>Answer each question yourself, then open it to compare.</p>
+
+      <details>
+        <summary>1. Which MERN tool stores the data?</summary>
+        <p>MongoDB. It stores documents inside collections.</p>
+      </details>
+      <details>
+        <summary>2. Why shouldn't React connect directly to the database?</summary>
+        <p>Code in the browser can be seen by users. A server keeps passwords private and checks input first.</p>
+      </details>
+      <details>
+        <summary>3. What is the difference between Node.js and Express?</summary>
+        <p>Node.js runs JavaScript on the server. Express is a framework running on Node.js that helps handle requests.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>A beginner lesson on MERN architecture.</p>
+    <p><a href="../../index.html">Back to homepage</a></p>
+  </footer>
+</body>
+</html>
